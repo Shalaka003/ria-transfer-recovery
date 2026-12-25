@@ -1,36 +1,31 @@
-# Transfer receipt · Ria Money Transfer
+# Ria Money Transfer · Did my transfer go through?
 
-**Give the sender a next step when confirmation disappears.** Before starting over, a sender can check for an existing transfer. A pending card charge alone cannot establish whether money moved.
+**Product Manager, Omnichannel**
 
-[Open the interactive concept](https://shalaka003.github.io/ria-transfer-recovery/) · [One-page proposal](brief.pdf) · [Product reference](https://help.riamoneytransfer.com/hc/en-us/articles/35892409351441-My-card-was-charged-but-my-transfer-wasn-t-confirmed)
+The app closed before confirmation. A sender sees a pending charge and calls support before risking a second payment.
 
-![Interactive preview of Transfer receipt](preview.png)
+[Open the demo](https://shalaka003.github.io/ria-transfer-recovery/) · [One-page brief](brief.pdf) · [Product context](https://help.riamoneytransfer.com/hc/en-us/articles/35892409351441-My-card-was-charged-but-my-transfer-wasn-t-confirmed)
 
-## Try both paths
+![Transfer activity](preview.png)
 
-Start in **Transfer help · Ref 8472**. These examples use simulated records.
+## Try each scenario
 
-| Choose | Expected behavior |
-| --- | --- |
-| View receipt | A matching transfer exists. Track the original reference and avoid sending again. |
-| Open a trace | Keep the original reference for support. A pending authorization still needs reconciliation. |
+- **Pending** • Please don’t send again. After verifying the sender, support checks this reference. Keep repeat submissions blocked until the order is resolved.
+- **Confirmed** • Track the original transfer. The transfer service confirmed the order. Follow its progress in Activity.
+- **Canceled** • Check the pending hold. The release request was submitted. Your bank may still show a hold. Contact support with this reference if you need help.
 
-Open **Explore the model** to inspect the underlying scenarios. You can change inputs and replay the decision without affecting a real account.
+## The Ask
 
-## Design rationale
+Approve a two-week sandbox replay of interrupted US card checkouts. Payments Operations would lead validation. Build approval stays separate.
 
-A card hold and a confirmed transfer are different events. Preserve a reference that the sender and support team can both use. Require an authoritative status before presenting another payment option.
+A pending authorization alone cannot confirm a transfer. Only a matched order can establish success. A release request and a posted refund are separate events.
 
-## Pilot and rollback
+Payments Operations matches the original attempt to the transfer record. Replay delayed, duplicate and conflicting updates across devices. Keep unresolved states with support.
 
-**Primary measure** · Repeat sends after interrupted checkout
+**Go / no-go** Require zero false confirmations, unauthorized disclosures or unsafe retry prompts. Advance to limited testing only if repeat attempts also fall against the existing flow. Stop on any safety failure.
 
-Replay interrupted checkouts in a sandbox. Compare duplicate attempts within 24 hours per interrupted checkout against the existing recovery flow. Stop for any false success, exposed details or unsafe retry. Restore the original support route.
+**Outcome** Repeat attempts within 24 hours per interrupted checkout
 
-## Run locally
+At Wells Fargo, I built dashboards and APIs that helped reduce support tickets by 35%.
 
-Download the repository and open `index.html` in a browser. The preview and `sandbox.html` work without dependencies, accounts, API keys or a build step. Open the proposal from the preview to inspect the experiment design. Reload to reset local state.
-
-## Scope
-
-Independent product exploration by [Shalaka Deshpande](https://github.com/Shalaka003). The examples illustrate a hypothesis. They do not report company performance or imply an affiliation with Ria Money Transfer. No production connections, transactions or live writes.
+Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.
